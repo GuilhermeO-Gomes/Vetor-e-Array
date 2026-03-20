@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<head>
+ <title>Lição JS Vetores.</title>
+</head>
+<body>
+</body>
+ <script>
+//Exercício 1
+const valores = [5,9,2,9,1];
+function maiorValor(vetor) {
+	//recebe um array de valores e precisa retornar o maior valor e a posição onde ele aparece
+	//O spread(...) serve para tirar essa condição de "um conjunto de coisas" do array e individualizar os valores do array. Por exemplo, se eu fizer um array de números e no console.log eu colocar ..., ele irá imprimir os valores de forma individual e não um conjunto
+	//O Math.max recebe os valores de forma individual e pega o maior valor, por exemplo, dentro do Math.max tem (5,9,2,9,1), e não ([5,9,2,9,1])
+	const maior_valor = Math.max(...vetor);
+	const indice_maior_valor = vetor.indexOf(maior_valor);
+	return console.log(`O maior valor da lista é ${maior_valor}, e seu índice é: ${indice_maior_valor}`);
+}
+
+//Chama a function e passa a lista para a função
+maiorValor(valores);
+
+//Exercício 2
+const valoresPares = [2,3,4,7,10];
+function contarPares(vetor) {
+//O contador dos números pares
+	let contador_de_pares = 0;
+	//O forEach pega cada elemento da lista e vê se ele é divísivel por 2, se for, ele soma 1 ao contador
+	//O módulo divide um número por outro e ele retorna o resto da divisão. Aqui, ele pega cada número do array e divide por 2 e verifica o resto: se for 0, é um par porque a conta foi exata, agora se for diferente de 0, então é ímpar
+	vetor.forEach((numero) => {
+	if(numero % 2 === 0) {
+	 contador_de_pares += 1;
+	 }
+	})
+	//Aqui o return fica fora do forEach para não retornar toda vez que o número for par
+	return console.log(`Há ${contador_de_pares} números pares`)
+}
+
+
+//Chama a function e passa a lista para a função
+contarPares(valoresPares);
+ </script>
+</html>
